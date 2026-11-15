@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Static HTML/CSS/JS website for the Illinois MakerLab (makerlab.illinois.edu) - the world's first business school 3D printing lab at UIUC. Migrated from Squarespace in November 2025. Contains 32 active pages and 301 blog posts.
+Static HTML/CSS/JS website for the Illinois MakerLab (makerlab.illinois.edu) - the world's first business school 3D printing lab at UIUC. Migrated from Squarespace in November 2025. Page and post counts live in `api/pages.json` and `api/blog/posts.json` (`total`).
 
 ## Development Commands
 
@@ -30,7 +30,9 @@ Automatically deploys to GitHub Pages on push to `main` (legacy branch mode — 
 
 ## Architecture
 
-Static site: `*.html` pages at root, `blog/` (301 posts), `courses/`, `summer/`, `css/`, `js/`, `images/`, `api/` (LLM-agent JSON), `scripts/` (Python utilities), `archive/`.
+Endpoint inventory, courses and issue templates: [docs/development/agent-reference.md](docs/development/agent-reference.md).
+
+Static site: `*.html` pages at root, `blog/` (counts in `api/blog/posts.json`), `courses/`, `summer/`, `css/`, `js/`, `images/`, `api/` (LLM-agent JSON), `scripts/` (Python utilities), `archive/`.
 **Full directory map**: [docs/development/architecture.md](docs/development/architecture.md).
 
 ⚠️ **Never run `archive/generate_site.py`** — it's the archived one-time Squarespace migration generator and will overwrite current HTML files from stale JSON. All content is edited directly in HTML now.
@@ -61,31 +63,6 @@ Uses Illinois Campus Brand Toolkit CDN:
 - CSS: `//cdn.toolkit.illinois.edu/3/toolkit.css`
 - JS: `//cdn.toolkit.illinois.edu/3/toolkit.js`
 
-## LLM Agent Support
-
-The site is optimized for AI agents (ChatGPT, Claude, Perplexity, etc.):
-
-| Endpoint | Purpose |
-|----------|---------|
-| `/llms.txt` | Plain text summary - quick site overview for agents |
-| `/agent-guide.json` | Detailed usage instructions, common queries, response guidelines |
-| `/api/site-info.json` | Contact, hours, services, leadership |
-| `/api/pages.json` | 31 active pages with unique descriptions + archived pages list |
-| `/api/blog/posts.json` | Searchable blog index (301 posts, 2012-2026) |
-| `/api/openapi.yaml` | OpenAPI 3.0 spec for all JSON endpoints |
-| `/sitemap.xml` | Complete URL inventory (318 URLs) |
-| `/robots.txt` | Explicitly allows all LLM crawlers (GPTBot, Claude-Web, PerplexityBot, etc.) |
-
-Schema.org JSON-LD structured data on key pages:
-- `index.html`: Organization with services
-- `faq.html`: FAQPage for rich results
-- `lab-hours.html`: LocalBusiness + OpeningHoursSpecification
-- `pricingservices.html`: Service @graph (3D Printing, Design, Tutoring) with Offer pricing
-- `summer.html`: EducationEvent @graph (5 camps) with Offer pricing
-- `contact.html`: LocalBusiness + ContactPoint
-- `courses/making-things.html`: Course + CourseInstance
-- All pages: BreadcrumbList
-- All blog posts: BlogPosting
 
 ## Blog Generation (Monthly Workflow)
 
@@ -108,10 +85,6 @@ python3 scripts/validate_agent_data.py
 ```
 **Full ops runbook** (FormBuilder refunds/cancellations, token renewal, capacity gotchas, business-office refund memos): moved to the **private makerlab-camps repo** — `docs/operations/summer-camp-operations.md` in `vishalsachdev/makerlab-camps` (local: `~/admin/makerlab-camps`). A pointer stub remains at [docs/operations/summer-camp-operations.md](docs/operations/summer-camp-operations.md). File future cancellation/ops issues in makerlab-camps, not here.
 
-## Courses
-
-- **Making Things** (BADM 331) - Active, offered every Spring
-- **Digital Making** (BADM 357) - Discontinued (last offered Spring 2019)
 
 ## Accessibility
 
@@ -124,14 +97,6 @@ The site follows WCAG 2.1 AA practices:
 - All iframes have `title` attributes
 - Proper heading hierarchy (h1 → h2, no gaps) on all pages
 
-## GitHub Issue Templates
-
-| Template | Purpose |
-|----------|---------|
-| `website-fix.yml` | General website bug reports and fixes |
-| `update-instagram-feed.yml` | Update Instagram embed on homepage |
-| `update-staff-profile.yml` | Add or update staff member profiles |
-| `new-blog-post.yml` | Employee-submitted blog posts (title, content, images, publish date) |
 
 ## Known Issues (WEBMASTER-TODO.md)
 

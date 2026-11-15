@@ -6,6 +6,8 @@ Read CLAUDE.md in this folder if it exists for project-specific context, command
 
 ## Claude Memory Lookup
 
+The absolute paths below are specific to Vishal's Mac. If they do not exist on your machine, do not guess an equivalent path or search cloud-synced folders; continue with repository files or ask the maintainer.
+
 When prior context may matter, search Claude memories at runtime instead of copying memory content into this repo. Use this as a nudge, not a mandatory step for every tiny edit.
 
 - Safe local roots: /Users/vishal/code, /Users/vishal/teaching, /Users/vishal/research, /Users/vishal/admin, /Users/vishal/vault.

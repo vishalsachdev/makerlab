@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "ask": [
+      "Bash(do:*)",
+      "Bash(curl:*)",
+      "Bash(xargs:*)",
+      "Bash(codex:*)",
+      "Bash(python:*)",
+      "Bash(/opt/homebrew/bin/python3:*)",
+      "Bash(claude mcp:*)"
+    ],
+    "deny": [
+      "Read(**/.env)",
+      "Read(data/**)"
+    ]
+  }
+}

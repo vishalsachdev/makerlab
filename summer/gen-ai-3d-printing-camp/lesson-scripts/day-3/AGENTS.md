@@ -197,7 +197,7 @@ First, try to coach them through it:
 
 The facilitator will call for a break around the 35-minute mark. When the kid comes back, continue with CHECK.
 
-**ACTION:** Before the break, call `get_viewport_screenshot` and save this as the "pre-check" state. The kid will need it for self-assessment.
+**ACTION:** Before the break, call `get_viewport_screenshot` and follow the course-root saved-screenshot procedure with the facilitator, using a project/day/pre-check filename. The kid will need that saved file for self-assessment; a note in this chat does not carry into Day 5.
 
 ---
 

@@ -122,7 +122,7 @@ Historical Ultimaker partnership/course/blog references are historical records.
 
 ## Current Focus
 
-**Fall 2026, lab open since Mon Aug 31.** Hours Mon/Fri 1–7, Tue/Thu 2–7, Wed 4–7 PM; gurus Bayu (ops lead, Mon–Thu 4–7, Fri 1–7), Aldo Villanueva (Tue/Thu 2–5), Sahib Bedi (Mon 1–5). Hours are hand-edited in five places (see 2026-09-01 log) and carry dated notices via `specialOpeningHoursSpecification` + `hours.notices[]`; update all five together and bump the freshness stamps. Open operational items: the **Thera-Solutions client job** (25 Originals shipped and invoiced by Bayu 09-25, paid online by the client the same day; next order pending; details in the private PEOPLE notes), and several Aug 4 threads (exec summary, feedback campaign, recap post) have not been re-verified since. Ops runbook lives in the private makerlab-camps repo; file cancellation/ops issues there.
+**Fall 2026, lab open since Mon Aug 31.** Hours Mon/Fri 1–7, Tue/Thu 2–7, Wed 4–7 PM; gurus Bayu (ops lead, Mon–Thu 4–7, Fri 1–7), Aldo Villanueva (Tue/Thu 2–5), Sahib Bedi (Mon 1–5). Hours are hand-edited in five places (see 2026-09-01 log) and carry dated notices via `specialOpeningHoursSpecification` + `hours.notices[]`; update all five together and bump the freshness stamps. Private client work and operational follow-ups belong in `~/admin/makerlab-camps/docs/operations/prompt-ops-followups-2026-11-15.md`; treat older status as unverified until checked there.
 
 ## Roadmap
 
@@ -141,13 +141,13 @@ Historical Ultimaker partnership/course/blog references are historical records.
 - [x] Registration data pipeline: FormBuilder API → availability badges on website
 - [x] Daily availability updates — GitHub Actions workflow (`.github/workflows/update-availability.yml`, 14:00 UTC when scheduled); needs repo secret `FORMBUILDER_TOKEN`. **Off-season:** schedule commented out 2026-08-03 and the workflow disabled in GitHub 2026-09-14 (`gh workflow enable 275662132` plus uncomment the cron to restore). (History: Cloudflare Worker → local launchd → GitHub Actions, 2026-05-12. Local launchd plist renamed `.disabled`; `scripts/daily_availability_cron.sh` kept as fallback.)
 - [x] Summer camp instructor job postings + staff schedule + hiring landing page
-- [x] Renew FormBuilder token (renewed 2026-05-08, expires 11/08/2026)
-- [ ] **Jan 2027: restore summer camp tooling** before registration opens: `git mv` the two skills back from `.claude/skills-disabled/` (see its README) and move the camp memories back from `memory/archive/`. Reconcile the `summer.html` refund wording with the 50%-flat tier first.
+- [ ] Before restoring camp automation, have Vishal verify and renew the FormBuilder token in both repositories. Its recorded expiry was 2026-11-08; current validity has not been tested.
+- [ ] **Jan 2027: restore summer camp tooling** before registration opens: `git mv` the two skills back from `.claude/skills-disabled/` (see its README) and move the camp memories back from `~/.claude/projects/-Users-vishal-code-makerlab/memory/archive/`. Reconcile the `summer.html` refund wording with the 50%-flat tier first.
 
 ## Session Log
 
 ### 2026-11-05
 - Completed: GlobiMail options reviewed. GlobiMail retired the $15 Core plan; the business office re-subscribed on **GlobiMail Plus, $25/month** (Nov 5 to Dec 5) after daily payment errors from 10-28. Recommendation: keep it until the Jan 2027 Microsoft 365 decision, and check whether our Podio tier includes Workflow Automation. Research assigned to Sahib as Podio Projects item 120 "GlobiMail options review" plus task 319718039, due Fri 11-20 (research only). Options background: private makerlab-camps `docs/email-podio-review-2026-10-16.md` §3, §5.
-- Next: (1) Vishal: change the GlobiMail account password today. (2) Read Sahib's comparison on Podio item 120 (due 11-20, before the ~Dec 5 renewal); add the Nov 5 plan change to the review doc's decision log. (3) Carried from 11-04: send the Bayu draft; watch for Contracts' answer on the lab-kit agreement; FormBuilder token expires Sun 11/08/2026 (renew with the Jan 2027 restore); `.claude/settings.local.json` tracked with a local change, untrack? (4) From 10-16, unanswered: check first uimakerlab items keep the real sender; 8 website policy questions; Podio archive location; purge `26b47a6`?; Thera next order. (5) Carried, unverified since Aug 4: exec summary to Peecher, parent feedback nudge, recap post, watch-cleaner post. Sahib's makerlab-camps GitHub invite is still pending (not resent).
+- Next: review the private operational follow-ups in `~/admin/makerlab-camps/docs/operations/prompt-ops-followups-2026-11-15.md`. Credential actions require Vishal; the historical notes do not establish current status.
 
 *Older entries archived to `docs/session-archive.md`.*

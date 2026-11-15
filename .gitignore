@@ -98,3 +98,6 @@ package-lock.json
 
 # Pin browser-test dependencies for repeatable PR checks
 !tests/package-lock.json
+
+# Machine-specific permissions stay local.
+.claude/settings.local.json

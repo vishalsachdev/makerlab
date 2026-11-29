@@ -50,8 +50,7 @@ python fetch_images.py
 podio_client.py      # Core API client - all other scripts import get_client()
 ├── extract_orders.py    # Bulk export orders to JSON
 ├── inspect_order.py     # Single order deep-dive with comments
-├── fetch_images.py      # Download images from orders
-└── scan_orders.py       # Keyword-based blog opportunity search
+└── fetch_images.py      # Download images from orders
 ```
 
 **PodioClient** handles OAuth2 password-flow authentication. Access tokens are valid for 8 hours. The client provides convenience methods for common operations:

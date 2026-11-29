@@ -3611,3 +3611,20 @@ video {
 .task-page .btn-primary { background-color: var(--illinois-blue); color: white; }
 .task-page .content-area a:not(.btn) { color: var(--illinois-blue); text-decoration: underline; }
 .task-note .action-links { margin-bottom: 1rem; }
+
+/* AEO: plain-language answer under the homepage question H2, and pricing date */
+.section-intro {
+  max-width: 48rem;
+  margin: 0 auto;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+.prices-as-of {
+  margin-bottom: var(--spacing-sm);
+  font-size: 1rem;
+  font-style: italic;
+}
+.section-intro a {
+  color: var(--illinois-blue);
+  text-decoration: underline;
+}

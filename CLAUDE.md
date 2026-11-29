@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Static HTML/CSS/JS website for the Illinois MakerLab (makerlab.illinois.edu) - the world's first business school 3D printing lab at UIUC. Migrated from Squarespace in November 2025. Contains 32 active pages and 301 blog posts.
+Static HTML/CSS/JS website for the Illinois MakerLab (makerlab.illinois.edu) - the world's first business school 3D printing lab at UIUC. Migrated from Squarespace in November 2025. Page and post counts live in `api/pages.json` and `api/blog/posts.json` (`total`).
 
 ## Development Commands
 
@@ -30,7 +30,9 @@ Automatically deploys to GitHub Pages on push to `main` (legacy branch mode — 
 
 ## Architecture
 
-Static site: `*.html` pages at root, `blog/` (301 posts), `courses/`, `summer/`, `css/`, `js/`, `images/`, `api/` (LLM-agent JSON), `scripts/` (Python utilities), `archive/`.
+Endpoint inventory, courses and issue templates: [docs/development/agent-reference.md](docs/development/agent-reference.md).
+
+Static site: `*.html` pages at root, `blog/` (counts in `api/blog/posts.json`), `courses/`, `summer/`, `css/`, `js/`, `images/`, `api/` (LLM-agent JSON), `scripts/` (Python utilities), `archive/`.
 **Full directory map**: [docs/development/architecture.md](docs/development/architecture.md).
 
 ⚠️ **Never run `archive/generate_site.py`** — it's the archived one-time Squarespace migration generator and will overwrite current HTML files from stale JSON. All content is edited directly in HTML now.
@@ -61,31 +63,6 @@ Uses Illinois Campus Brand Toolkit CDN:
 - CSS: `//cdn.toolkit.illinois.edu/3/toolkit.css`
 - JS: `//cdn.toolkit.illinois.edu/3/toolkit.js`
 
-## LLM Agent Support
-
-The site is optimized for AI agents (ChatGPT, Claude, Perplexity, etc.):
-
-| Endpoint | Purpose |
-|----------|---------|
-| `/llms.txt` | Plain text summary - quick site overview for agents |
-| `/agent-guide.json` | Detailed usage instructions, common queries, response guidelines |
-| `/api/site-info.json` | Contact, hours, services, leadership |
-| `/api/pages.json` | 31 active pages with unique descriptions + archived pages list |
-| `/api/blog/posts.json` | Searchable blog index (301 posts, 2012-2026) |
-| `/api/openapi.yaml` | OpenAPI 3.0 spec for all JSON endpoints |
-| `/sitemap.xml` | Complete URL inventory (318 URLs) |
-| `/robots.txt` | Explicitly allows all LLM crawlers (GPTBot, Claude-Web, PerplexityBot, etc.) |
-
-Schema.org JSON-LD structured data on key pages:
-- `index.html`: Organization with services
-- `faq.html`: FAQPage for rich results
-- `lab-hours.html`: LocalBusiness + OpeningHoursSpecification
-- `pricingservices.html`: Service @graph (3D Printing, Design, Tutoring) with Offer pricing
-- `summer.html`: EducationEvent @graph (5 camps) with Offer pricing
-- `contact.html`: LocalBusiness + ContactPoint
-- `courses/making-things.html`: Course + CourseInstance
-- All pages: BreadcrumbList
-- All blog posts: BlogPosting
 
 ## Blog Generation (Monthly Workflow)
 
@@ -108,10 +85,6 @@ python3 scripts/validate_agent_data.py
 ```
 **Full ops runbook** (FormBuilder refunds/cancellations, token renewal, capacity gotchas, business-office refund memos): moved to the **private makerlab-camps repo** — `docs/operations/summer-camp-operations.md` in `vishalsachdev/makerlab-camps` (local: `~/admin/makerlab-camps`). A pointer stub remains at [docs/operations/summer-camp-operations.md](docs/operations/summer-camp-operations.md). File future cancellation/ops issues in makerlab-camps, not here.
 
-## Courses
-
-- **Making Things** (BADM 331) - Active, offered every Spring
-- **Digital Making** (BADM 357) - Discontinued (last offered Spring 2019)
 
 ## Accessibility
 
@@ -124,14 +97,6 @@ The site follows WCAG 2.1 AA practices:
 - All iframes have `title` attributes
 - Proper heading hierarchy (h1 → h2, no gaps) on all pages
 
-## GitHub Issue Templates
-
-| Template | Purpose |
-|----------|---------|
-| `website-fix.yml` | General website bug reports and fixes |
-| `update-instagram-feed.yml` | Update Instagram embed on homepage |
-| `update-staff-profile.yml` | Add or update staff member profiles |
-| `new-blog-post.yml` | Employee-submitted blog posts (title, content, images, publish date) |
 
 ## Known Issues (WEBMASTER-TODO.md)
 
@@ -157,7 +122,7 @@ Historical Ultimaker partnership/course/blog references are historical records.
 
 ## Current Focus
 
-**Fall 2026, lab open since Mon Aug 31.** Hours Mon/Fri 1–7, Tue/Thu 2–7, Wed 4–7 PM; gurus Bayu (ops lead, Mon–Thu 4–7, Fri 1–7), Aldo Villanueva (Tue/Thu 2–5), Sahib Bedi (Mon 1–5). Hours are hand-edited in five places (see 2026-09-01 log) and carry dated notices via `specialOpeningHoursSpecification` + `hours.notices[]`; update all five together and bump the freshness stamps. Open operational items: the **Thera-Solutions client job** (25 Originals shipped and invoiced by Bayu 09-25, paid online by the client the same day; next order pending; details in the private PEOPLE notes), and several Aug 4 threads (exec summary, feedback campaign, recap post) have not been re-verified since. Ops runbook lives in the private makerlab-camps repo; file cancellation/ops issues there.
+**Fall 2026, lab open since Mon Aug 31.** Hours Mon/Fri 1–7, Tue/Thu 2–7, Wed 4–7 PM; gurus Bayu (ops lead, Mon–Thu 4–7, Fri 1–7), Aldo Villanueva (Tue/Thu 2–5), Sahib Bedi (Mon 1–5). Hours are hand-edited in five places (see 2026-09-01 log) and carry dated notices via `specialOpeningHoursSpecification` + `hours.notices[]`; update all five together and bump the freshness stamps. Private client work and operational follow-ups belong in `~/admin/makerlab-camps/docs/operations/prompt-ops-followups-2026-11-15.md`; treat older status as unverified until checked there.
 
 ## Roadmap
 
@@ -176,13 +141,13 @@ Historical Ultimaker partnership/course/blog references are historical records.
 - [x] Registration data pipeline: FormBuilder API → availability badges on website
 - [x] Daily availability updates — GitHub Actions workflow (`.github/workflows/update-availability.yml`, 14:00 UTC when scheduled); needs repo secret `FORMBUILDER_TOKEN`. **Off-season:** schedule commented out 2026-08-03 and the workflow disabled in GitHub 2026-09-14 (`gh workflow enable 275662132` plus uncomment the cron to restore). (History: Cloudflare Worker → local launchd → GitHub Actions, 2026-05-12. Local launchd plist renamed `.disabled`; `scripts/daily_availability_cron.sh` kept as fallback.)
 - [x] Summer camp instructor job postings + staff schedule + hiring landing page
-- [x] Renew FormBuilder token (renewed 2026-05-08, expires 11/08/2026)
-- [ ] **Jan 2027: restore summer camp tooling** before registration opens: `git mv` the two skills back from `.claude/skills-disabled/` (see its README) and move the camp memories back from `memory/archive/`. Reconcile the `summer.html` refund wording with the 50%-flat tier first.
+- [ ] Before restoring camp automation, have Vishal verify and renew the FormBuilder token in both repositories. Its recorded expiry was 2026-11-08; current validity has not been tested.
+- [ ] **Jan 2027: restore summer camp tooling** before registration opens: `git mv` the two skills back from `.claude/skills-disabled/` (see its README) and move the camp memories back from `~/.claude/projects/-Users-vishal-code-makerlab/memory/archive/`. Reconcile the `summer.html` refund wording with the 50%-flat tier first.
 
 ## Session Log
 
 ### 2026-11-05
 - Completed: GlobiMail options reviewed. GlobiMail retired the $15 Core plan; the business office re-subscribed on **GlobiMail Plus, $25/month** (Nov 5 to Dec 5) after daily payment errors from 10-28. Recommendation: keep it until the Jan 2027 Microsoft 365 decision, and check whether our Podio tier includes Workflow Automation. Research assigned to Sahib as Podio Projects item 120 "GlobiMail options review" plus task 319718039, due Fri 11-20 (research only). Options background: private makerlab-camps `docs/email-podio-review-2026-10-16.md` §3, §5.
-- Next: (1) Vishal: change the GlobiMail account password today. (2) Read Sahib's comparison on Podio item 120 (due 11-20, before the ~Dec 5 renewal); add the Nov 5 plan change to the review doc's decision log. (3) Carried from 11-04: send the Bayu draft; watch for Contracts' answer on the lab-kit agreement; FormBuilder token expires Sun 11/08/2026 (renew with the Jan 2027 restore); `.claude/settings.local.json` tracked with a local change, untrack? (4) From 10-16, unanswered: check first uimakerlab items keep the real sender; 8 website policy questions; Podio archive location; purge `26b47a6`?; Thera next order. (5) Carried, unverified since Aug 4: exec summary to Peecher, parent feedback nudge, recap post, watch-cleaner post. Sahib's makerlab-camps GitHub invite is still pending (not resent).
+- Next: review the private operational follow-ups in `~/admin/makerlab-camps/docs/operations/prompt-ops-followups-2026-11-15.md`. Credential actions require Vishal; the historical notes do not establish current status.
 
 *Older entries archived to `docs/session-archive.md`.*

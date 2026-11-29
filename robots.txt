@@ -1,5 +1,5 @@
 # Illinois MakerLab
-# Updated: 2026-11-01
+# Updated: 2026-11-29
 # Search and answer bots that cite the site, training crawlers GPTBot and ClaudeBot, and link preview bots may crawl everything. Scrapers with near zero referral value are blocked. Every other crawler may crawl the site.
 
 # Default. Bots with their own group below do not use these rules.
@@ -9,6 +9,18 @@ Allow: /api/
 Allow: /agent-guide.json
 Allow: /llms.txt
 Allow: /
+Disallow: /CLAUDE.md
+Disallow: /AGENTS.md
+Disallow: /README.md
+Disallow: /WEBMASTER-TODO.md
+Disallow: /LLM_AGENT_PLAN.md
+Disallow: /download_log.txt
+Disallow: /.claude/
+Disallow: /_agent-inbox/
+Disallow: /docs/
+
+# Repository files for maintainers and agents are not site pages. They stay out of the
+# index until Pages publishes only the public build (scripts/build_public.py).
 
 # Named bots ignore the * group, so this group repeats the same allows.
 # Search and answer bots, training crawlers, older allows already on the site, and link preview bots.
@@ -41,6 +53,15 @@ Allow: /api/
 Allow: /agent-guide.json
 Allow: /llms.txt
 Allow: /
+Disallow: /CLAUDE.md
+Disallow: /AGENTS.md
+Disallow: /README.md
+Disallow: /WEBMASTER-TODO.md
+Disallow: /LLM_AGENT_PLAN.md
+Disallow: /download_log.txt
+Disallow: /.claude/
+Disallow: /_agent-inbox/
+Disallow: /docs/
 
 # Scrapers with near zero referral value.
 User-agent: meta-externalagent

@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "ask": [
+      "Bash(do:*)",
+      "Bash(curl:*)",
+      "Bash(xargs:*)",
+      "Bash(codex:*)",
+      "Bash(python:*)",
+      "Bash(/opt/homebrew/bin/python3:*)",
+      "Bash(claude mcp:*)",
+      "Bash(git push:*)",
+      "Bash(gh issue create:*)",
+      "Bash(gh issue comment:*)",
+      "Bash(gh issue edit:*)",
+      "Bash(gh secret set:*)",
+      "Bash(gh workflow run:*)"
+    ],
+    "deny": [
+      "Read(**/.env)",
+      "Read(data/**)"
+    ]
+  }
+}

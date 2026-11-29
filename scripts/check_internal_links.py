@@ -88,13 +88,17 @@ def collect(args):
         root = root if root.is_absolute() else Path.cwd() / root
         if root.is_file():
             files.append(root)
-        else:
+        elif root.is_dir():
             files.extend(sorted(root.rglob('*.html')))
+        else:
+            sys.exit(f'error: path does not exist: {root}')
     return files
 
 
 def main():
     files = collect(sys.argv[1:])
+    if not files:
+        sys.exit('error: no .html files found; nothing was checked')
     total = 0
     bad_files = 0
     for page in files:

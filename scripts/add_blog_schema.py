@@ -1,8 +1,17 @@
 #!/usr/bin/env python3
 """
 Add BlogPosting + BreadcrumbList JSON-LD Schema.org markup to all blog posts.
+
+Usage:
+  python3 scripts/add_blog_schema.py                       # add schema to posts without it
+  python3 scripts/add_blog_schema.py --date-modified 2026-11-29 blog/some-post.html ...
+
+Posts that already have schema keep their existing dateModified. With
+--date-modified, the named posts get that dateModified (written for new schema,
+or inserted/updated in existing schema).
 """
 
+import argparse
 import json
 import re
 from datetime import datetime
@@ -51,7 +60,7 @@ def parse_description(content):
     return None
 
 
-def create_schema(title, slug, pub_date, author, description):
+def create_schema(title, slug, pub_date, author, description, date_modified=None):
     """Create BlogPosting + BreadcrumbList JSON-LD."""
     schema = {
         "@context": "https://schema.org",
@@ -100,22 +109,56 @@ def create_schema(title, slug, pub_date, author, description):
         ]
     }
 
+    if date_modified:
+        posting = schema["@graph"][0]
+        posting_items = list(posting.items())
+        idx = [k for k, _ in posting_items].index("datePublished") + 1
+        posting_items.insert(idx, ("dateModified", date_modified))
+        schema["@graph"][0] = dict(posting_items)
+
     if description:
         schema["@graph"][0]["description"] = description
 
     return schema
 
 
-def add_schema_to_file(file_path):
+def set_date_modified(content, date_modified):
+    """Insert or update dateModified in existing BlogPosting JSON-LD.
+
+    Returns the new content, or None if there is nothing to change.
+    """
+    existing = re.search(r'^(\s*)"dateModified": "[^"]*"', content, re.MULTILINE)
+    if existing:
+        new_content = content.replace(
+            existing.group(0), f'{existing.group(1)}"dateModified": "{date_modified}"', 1)
+    else:
+        new_content, n = re.subn(
+            r'^(\s*)("datePublished": "[^"]*",)\n',
+            rf'\1\2\n\1"dateModified": "{date_modified}",\n',
+            content, count=1, flags=re.MULTILINE)
+        if not n:
+            return None
+    return None if new_content == content else new_content
+
+
+def add_schema_to_file(file_path, date_modified=None):
     """Add JSON-LD schema to a blog post HTML file."""
     with open(file_path, 'r', encoding='utf-8') as f:
         content = f.read()
 
     slug = file_path.stem
 
-    # Skip if already has schema
+    # Existing schema is kept as is (including any existing dateModified);
+    # dateModified is only written when explicitly requested.
     if 'application/ld+json' in content:
-        return False
+        if not date_modified:
+            return False
+        new_content = set_date_modified(content, date_modified)
+        if new_content is None:
+            return False
+        with open(file_path, 'w', encoding='utf-8') as f:
+            f.write(new_content)
+        return True
 
     title = parse_title(content)
     if not title:
@@ -130,7 +173,7 @@ def add_schema_to_file(file_path):
     author = parse_author(content)
     description = parse_description(content)
 
-    schema = create_schema(title, slug, pub_date, author, description)
+    schema = create_schema(title, slug, pub_date, author, description, date_modified)
     schema_tag = f'  <script type="application/ld+json">\n  {json.dumps(schema, indent=2, ensure_ascii=False).replace(chr(10), chr(10) + "  ")}\n  </script>'
 
     # Insert before </head>
@@ -143,10 +186,23 @@ def add_schema_to_file(file_path):
 
 
 def main():
-    blog_dir = Path('/Users/vishal/code/makerlab/blog')
-    blog_files = sorted(blog_dir.glob('*.html'))
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument('files', nargs='*', help='blog post files (default: all of blog/)')
+    parser.add_argument('--date-modified', metavar='YYYY-MM-DD',
+                        help='write this dateModified for the given posts')
+    args = parser.parse_args()
+    if args.date_modified:
+        datetime.strptime(args.date_modified, '%Y-%m-%d')
+        if not args.files:
+            parser.error('--date-modified needs explicit post files')
 
-    print(f'Found {len(blog_files)} HTML files in blog/')
+    if args.files:
+        blog_files = [Path(f) for f in args.files]
+    else:
+        blog_dir = Path(__file__).resolve().parent.parent / 'blog'
+        blog_files = sorted(blog_dir.glob('*.html'))
+
+    print(f'Found {len(blog_files)} HTML files')
 
     updated = 0
     skipped = 0
@@ -155,7 +211,7 @@ def main():
         if file_path.name == 'index.html':
             continue
 
-        if add_schema_to_file(file_path):
+        if add_schema_to_file(file_path, args.date_modified):
             updated += 1
         else:
             skipped += 1

@@ -3619,9 +3619,10 @@ video {
   font-size: 1.125rem;
   line-height: 1.6;
 }
-.hero .prices-as-of {
-  margin-top: var(--spacing-sm, 0.5rem);
+.prices-as-of {
+  margin-bottom: var(--spacing-sm);
   font-size: 1rem;
+  font-style: italic;
 }
 .section-intro a {
   color: var(--illinois-blue);

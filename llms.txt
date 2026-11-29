@@ -1,9 +1,9 @@
 # Illinois MakerLab - LLM Agent Information
 # https://makerlab.illinois.edu
-# Last Updated: 2026-10-30
+# Last Updated: 2026-11-29
 
 ## About
-Illinois MakerLab is the world's first business school 3D printing lab, located at the University of Illinois at Urbana-Champaign. Founded in 2012, we serve students, faculty, and the community with 3D printing services, educational courses, workshops, and youth programs.
+Illinois MakerLab is the world's first business school 3D printing lab, located at the University of Illinois at Urbana-Champaign. Founded in 2013, we serve students, faculty, and the community with 3D printing services, educational courses, workshops, and youth programs.
 
 ## Quick Facts
 - Location: Business Instructional Facility, Room 3030, UIUC
@@ -12,7 +12,7 @@ Illinois MakerLab is the world's first business school 3D printing lab, located 
 - Instagram: @uimakerlab
 - Director: Dr. Vishal Sachdev
 - Executive Director: Dr. Aric Rindfleisch
-- Founded: 2012
+- Founded: 2013
 - Mission: Learn. Make. Share.
 
 ## Services

@@ -9,7 +9,7 @@ import shutil
 
 PUBLIC_DIRS = ('blog', 'courses', 'summer', 'css', 'js', 'images', 'api', 'articles')
 PUBLIC_ROOT = ('CNAME', 'robots.txt', 'sitemap.xml', 'llms.txt', 'agent-guide.json')
-EXTENSIONS = {'.html', '.css', '.js', '.json', '.png', '.jpg', '.jpeg', '.webp', '.gif', '.svg', '.ico', '.pdf', '.woff', '.woff2', '.ttf'}
+EXTENSIONS = {'.html', '.css', '.js', '.json', '.png', '.jpg', '.jpeg', '.webp', '.gif', '.svg', '.ico', '.pdf', '.woff', '.woff2', '.ttf', '.yaml', '.mp4'}
 
 def build(root: Path, output: Path) -> int:
     if output.exists():
@@ -17,6 +17,7 @@ def build(root: Path, output: Path) -> int:
     output.mkdir(parents=True)
     candidates = list(root.glob('*.html')) + [root / n for n in PUBLIC_ROOT]
     candidates += [root / 'data/summer-camps-2026.json']
+    candidates += list((root / 'archive/pages').glob('*.html'))  # 52 blog posts link here
     for name in PUBLIC_DIRS:
         candidates.extend((root / name).rglob('*'))
     count = 0

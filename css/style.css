@@ -2093,17 +2093,15 @@ img {
 .news-card-text-only h3 {
   color: var(--white);
   font-size: 1.1rem;
-  margin: 0 0 0.5rem 0;
+  margin: 0;
 }
 
 .news-card-text-only:hover {
   background-color: var(--illinois-orange);
 }
 
-.news-card-date {
-  color: rgba(255, 255, 255, 0.8);
-  font-size: 0.85rem;
-  margin: 0;
+.news-card-text-only:hover h3 {
+  color: var(--illinois-blue);
 }
 
 /* ========== Homepage Instagram Section ========== */
@@ -2330,16 +2328,11 @@ img {
   color: var(--text-dark);
 }
 
-.pricing-table td:last-child {
-  font-weight: 600;
-  color: var(--illinois-orange);
-  text-align: right;
-}
-
+.pricing-table td:last-child,
 .pricing-table td:nth-child(2),
 .pricing-table td:nth-child(3) {
   font-weight: 600;
-  color: var(--illinois-orange);
+  color: var(--illinois-blue);
   text-align: right;
 }
 
@@ -3609,18 +3602,20 @@ video {
 .task-page .btn-outline { color: var(--illinois-blue); border-color: var(--illinois-blue); }
 .task-page .btn-outline:hover { background-color: var(--illinois-blue); color: white; }
 .task-page .btn-primary { background-color: var(--illinois-blue); color: white; }
+.faq-page .content-area a,
 .task-page .content-area a:not(.btn) { color: var(--illinois-blue); text-decoration: underline; }
 .task-note .action-links { margin-bottom: 1rem; }
 
-/* AEO: plain-language answer under the homepage question H2, and pricing date */
+/* Homepage introduction and page update dates */
 .section-intro {
   max-width: 48rem;
   margin: 0 auto;
   font-size: 1.125rem;
   line-height: 1.6;
 }
-.prices-as-of {
+.page-updated {
   margin-bottom: var(--spacing-sm);
+  color: var(--text-dark);
   font-size: 1rem;
   font-style: italic;
 }

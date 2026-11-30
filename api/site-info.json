@@ -28,15 +28,16 @@
     }
   },
   "hours": {
-    "note": "Fall 2026 hours effective Monday, August 31, 2026: Monday and Friday 1:00-7:00 PM; Tuesday and Thursday 2:00-7:00 PM; Wednesday 4:00-7:00 PM. Notice: Monday, October 5, 2026 opens late at 4:00 PM (4:00-7:00 PM).",
-    "currentStatus": "Open for Fall 2026",
+    "note": "Fall 2026 hours effective Monday, August 31, 2026: Monday and Friday 1:00-7:00 PM; Tuesday and Thursday 2:00-7:00 PM; Wednesday 4:00-7:00 PM. Last open day this semester: Wednesday, December 9, 2026 (regular hours). Closed December 10, 2026 to January 24, 2027; reopens the week of January 25, 2027 (second week of spring classes). Spring hours posted in January.",
+    "currentStatus": "Open for Fall 2026 through December 9, 2026",
     "url": "/lab-hours.html",
     "page": "lab-hours.html",
     "notices": [
       {
-        "date": "2026-10-05",
-        "status": "late opening",
-        "hours": "4:00-7:00 PM"
+        "date": "2026-12-10",
+        "through": "2027-01-24",
+        "status": "closed between semesters",
+        "hours": "Closed; reopens the week of January 25, 2027"
       }
     ]
   },

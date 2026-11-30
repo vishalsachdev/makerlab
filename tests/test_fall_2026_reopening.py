@@ -118,7 +118,7 @@ class FallReopeningTests(unittest.TestCase):
         self.assertEqual(ctas[0]["attributes"]["href"], "lab-hours.html")
         self.assertEqual(
             ctas[0]["text"],
-            "FALL 2026 NOW OPEN · SEE HOURS →",
+            "FALL 2026 OPEN THROUGH DEC 9 · SEE HOURS →",
         )
 
     def test_homepage_keeps_both_summer_camps_navigation_links(self):
@@ -190,11 +190,28 @@ class FallReopeningTests(unittest.TestCase):
             "api/site-info.json",
             "llms.txt",
         ]
-        stale = re.compile(r"closed (?:for summer break|between semesters)|reopens? the week of", re.I)
+        # The August 2026 summer-closure wording must not come back. Winter-break
+        # closure wording is allowed and checked in the test below.
+        stale = re.compile(r"closed for summer break|reopens? the week of August", re.I)
 
         for name in public_files:
             with self.subTest(name=name):
                 self.assertIsNone(stale.search((ROOT / name).read_text()))
+
+    def test_winter_closure_is_announced_the_same_way_everywhere(self):
+        last_day = re.compile(r"(?:December|Dec) 9, 2026")
+        reopen = re.compile(r"(?:January|Jan) 25, 2027")
+        for name in ["lab-hours.html", "free-print-wednesday.html", "api/site-info.json", "llms.txt"]:
+            with self.subTest(name=name):
+                text = (ROOT / name).read_text()
+                self.assertRegex(text, last_day)
+                self.assertRegex(text, reopen)
+
+        page = parse_page("lab-hours.html")
+        business = next(item for item in page.scripts if item.get("@type") == "LocalBusiness")
+        closure = business["specialOpeningHoursSpecification"][0]
+        self.assertEqual((closure["opens"], closure["closes"]), ("00:00", "00:00"))
+        self.assertEqual((closure["validFrom"], closure["validThrough"]), ("2026-12-10", "2027-01-24"))
 
     def test_guru_roster_lists_the_three_confirmed_fall_staff(self):
         page = parse_page("lab-staff.html")

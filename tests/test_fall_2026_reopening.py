@@ -201,11 +201,12 @@ class FallReopeningTests(unittest.TestCase):
     def test_winter_closure_is_announced_the_same_way_everywhere(self):
         last_day = re.compile(r"(?:December|Dec) 9, 2026")
         reopen = re.compile(r"(?:January|Jan) 25, 2027")
-        for name in ["lab-hours.html", "free-print-wednesday.html", "api/site-info.json", "llms.txt"]:
+        for name in ["lab-hours.html", "free-print-wednesday.html", "api/site-info.json", "llms.txt", "agent-guide.json"]:
             with self.subTest(name=name):
                 text = (ROOT / name).read_text()
                 self.assertRegex(text, last_day)
                 self.assertRegex(text, reopen)
+                self.assertNotRegex(text, r"October 5, 2026|Oct 5, 2026")
 
         page = parse_page("lab-hours.html")
         business = next(item for item in page.scripts if item.get("@type") == "LocalBusiness")

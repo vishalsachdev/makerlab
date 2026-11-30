@@ -2,6 +2,12 @@
 
 Archived session log entries from CLAUDE.md (>30 days old).
 
+## 2026-11
+
+### 2026-11-05
+- Completed: GlobiMail options reviewed. GlobiMail retired the $15 Core plan; the business office re-subscribed on **GlobiMail Plus, $25/month** (Nov 5 to Dec 5) after daily payment errors from 10-28. Recommendation: keep it until the Jan 2027 Microsoft 365 decision, and check whether our Podio tier includes Workflow Automation. Research assigned to Sahib as Podio Projects item 120 "GlobiMail options review" plus task 319718039, due Fri 11-20 (research only). Options background: private makerlab-camps `docs/email-podio-review-2026-10-16.md` §3, §5.
+- Next: review the private operational follow-ups in `~/admin/makerlab-camps/docs/operations/prompt-ops-followups-2026-11-15.md`. Credential actions require Vishal; the historical notes do not establish current status.
+
 ## 2026-09
 
 ### 2026-09-14

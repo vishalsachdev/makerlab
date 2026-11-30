@@ -116,13 +116,12 @@ The current filament-printer fleet includes Bambu Lab P1 with AMS 2 combo,
 Bambu Lab H2D Combo, and Elegoo Neptune Max. No resin printing is offered.
 Staff use Bambu Studio for Bambu Lab printers. Do not infer a P1 variant,
 Neptune generation, build dimensions, nozzle sizes, or installed options from
-these names. Confirm job-specific fit and profiles with staff. Published rates,
-the once-per-order $4 fee, and the campus-account minimum are unchanged.
+these names. Confirm job-specific fit and profiles with staff. Published rates and order fees are maintained in `site-facts.json`.
 Historical Ultimaker partnership/course/blog references are historical records.
 
 ## Current Focus
 
-**Fall 2026, lab open since Mon Aug 31.** Hours Mon/Fri 1–7, Tue/Thu 2–7, Wed 2–7 PM (Wed from 2 PM since 2026-11-29); gurus Bayu (ops lead, Mon–Thu 4–7, Fri 1–7), Aldo Villanueva (Tue/Thu 2–5), Sahib Bedi (Mon 1–5), Brando Suarez (Wed 2–5, hired Nov 2026). Hours are hand-edited in seven places that move together: `lab-hours.html` (table, meta description, JSON-LD), `api/site-info.json` (`hours` and the `commonQuestions` answer), `agent-guide.json` sample response, `llms.txt` (two lines), `free-print-wednesday.html`; dated notices use `specialOpeningHoursSpecification` + `hours.notices[]`. `tests/test_fall_2026_reopening.py` checks they agree. Last open day Fall 2026: Wed Dec 9; reopens week of Jan 25, 2027. Private client work and operational follow-ups belong in `~/admin/makerlab-camps/docs/operations/prompt-ops-followups-2026-11-15.md`; treat older status as unverified until checked there.
+To update hours or prices, edit `site-facts.json`, then run `python3 scripts/sync_site_facts.py`. Fall 2026 gurus: Bayu (ops lead, Mon–Thu 4–7, Fri 1–7), Aldo Villanueva (Tue/Thu 2–5), Sahib Bedi (Mon 1–5), Brando Suarez (Wed 2–5, hired Nov 2026). Private client work and operational follow-ups belong in `~/admin/makerlab-camps/docs/operations/prompt-ops-followups-2026-11-15.md`; treat older status as unverified until checked there.
 
 ## Roadmap
 

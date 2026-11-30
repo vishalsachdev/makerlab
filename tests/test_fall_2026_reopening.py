@@ -177,7 +177,7 @@ class FallReopeningTests(unittest.TestCase):
                     "dayOfWeek": "Wednesday",
                     "opens": "14:00",
                     "closes": "19:00",
-                    "validFrom": "2026-08-31",
+                    "validFrom": "2026-11-29",
                 },
             ],
         )

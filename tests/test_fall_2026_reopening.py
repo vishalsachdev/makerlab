@@ -145,7 +145,7 @@ class FallReopeningTests(unittest.TestCase):
             [
                 "Monday", "1:00–7:00 PM",
                 "Tuesday", "2:00–7:00 PM",
-                "Wednesday", "4:00–7:00 PM",
+                "Wednesday", "2:00–7:00 PM",
                 "Thursday", "2:00–7:00 PM",
                 "Friday", "1:00–7:00 PM",
             ],
@@ -175,9 +175,9 @@ class FallReopeningTests(unittest.TestCase):
                 {
                     "@type": "OpeningHoursSpecification",
                     "dayOfWeek": "Wednesday",
-                    "opens": "16:00",
+                    "opens": "14:00",
                     "closes": "19:00",
-                    "validFrom": "2026-08-31",
+                    "validFrom": "2026-11-29",
                 },
             ],
         )
@@ -207,6 +207,8 @@ class FallReopeningTests(unittest.TestCase):
                 self.assertRegex(text, last_day)
                 self.assertRegex(text, reopen)
                 self.assertNotRegex(text, r"October 5, 2026|Oct 5, 2026")
+                # Wednesday opens at 2:00 PM since November 29, 2026.
+                self.assertNotRegex(text, r"Wed(?:nesday)?[^.;]{0,40}(?<!\d)4:00")
 
         page = parse_page("lab-hours.html")
         business = next(item for item in page.scripts if item.get("@type") == "LocalBusiness")
@@ -214,7 +216,7 @@ class FallReopeningTests(unittest.TestCase):
         self.assertEqual((closure["opens"], closure["closes"]), ("00:00", "00:00"))
         self.assertEqual((closure["validFrom"], closure["validThrough"]), ("2026-12-10", "2027-01-24"))
 
-    def test_guru_roster_lists_the_three_confirmed_fall_staff(self):
+    def test_guru_roster_lists_the_four_confirmed_fall_staff(self):
         page = parse_page("lab-staff.html")
         guru_names = [
             text
@@ -225,7 +227,7 @@ class FallReopeningTests(unittest.TestCase):
 
         self.assertEqual(
             guru_names,
-            ["Bayu Febriansyah", "Aldo Villanueva", "Sahib Bedi"],
+            ["Bayu Febriansyah", "Aldo Villanueva", "Sahib Bedi", "Brando Suarez"],
         )
 
 

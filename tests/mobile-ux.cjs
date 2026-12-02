@@ -174,3 +174,17 @@ test('resize keeps keyboard focus on a visible navigation control', async t => {
   await page.waitForFunction(() => innerWidth === 1280 && !document.querySelector('.nav-dropdown').classList.contains('is-open'));
   assert.equal(await about.evaluate(el => el === document.activeElement), true);
 });
+
+test('homepage social links have usable pointer targets on mobile and desktop', async t => {
+  const page = await pageFor(t, 390);
+  for (const width of [390, 1366]) {
+    await page.setViewportSize({ width, height: 844 });
+    const footer = page.locator('footer');
+    for (const name of ['Facebook', 'Instagram']) {
+      const link = footer.getByRole('link', { name, exact: true });
+      const box = await link.boundingBox();
+      assert.ok(box && box.width >= 24 && box.height >= 24,
+        `${name} has a ${box?.width}×${box?.height}px hit area at ${width}px`);
+    }
+  }
+});

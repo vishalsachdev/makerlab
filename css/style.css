@@ -1382,6 +1382,14 @@ img {
   color: var(--illinois-orange);
 }
 
+.site-footer .social-links a {
+  display: inline-flex;
+  min-width: 24px;
+  min-height: 24px;
+  align-items: center;
+  justify-content: center;
+}
+
 .footer-bottom {
   text-align: center;
   padding-top: var(--spacing-md);

@@ -134,14 +134,14 @@ test('nested-page destinations and no-JavaScript navigation fallback', async t =
   assert.equal(new URL(fallback.url()).pathname, '/pricingservices.html');
 });
 
-test('quote: one $4 order fee for multiple copies across every rate', async t => {
+test(/* site-facts:title */'quote: one $4 order fee for multiple copies across every rate'/* /site-facts:title */, async t => {
   const page = await pageFor(t, 390);
   // Use the same Three.js version as quote.html, served from a local npm package.
   const three = require('node:fs').readFileSync(process.env.THREE_JS_PATH || require.resolve('three'), 'utf8');
   await page.route('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js', r => r.fulfill({ contentType: 'application/javascript', body: three }));
   await page.goto(`${base}/pricingservices.html`);
   const publishedRates = await page.locator('.pricing-table').first().locator('tbody tr').evaluateAll(rows => rows.map(row => Array.from(row.cells).slice(1).map(cell => parseFloat(cell.textContent) / 100)));
-  assert.deepEqual(publishedRates, [[.10, .12], [.25, .30], [.35, .42]]);
+  assert.deepEqual(publishedRates, /* site-facts:rates */[[.10, .12], [.25, .30], [.35, .42]]/* /site-facts:rates */);
   await page.goto(`${base}/quote.html`);
   // A closed 10mm cube, volume 1cm³. Use the actual OBJ parser and upload UI.
   const cube = 'v 0 0 0\nv 10 0 0\nv 10 10 0\nv 0 10 0\nv 0 0 10\nv 10 0 10\nv 10 10 10\nv 0 10 10\nf 1 4 3 2\nf 5 6 7 8\nf 1 2 6 5\nf 4 8 7 3\nf 1 5 8 4\nf 2 3 7 6\n';
@@ -157,7 +157,7 @@ test('quote: one $4 order fee for multiple copies across every rate', async t =>
         for (const quantity of [1, 2, 10, 99]) {
           await page.locator('#quote-quantity').fill(String(quantity));
           const weightPerCopy = 1.24 * (.12 + .88 * infill / 100);
-          const expected = '$' + Math.max(userType === 'campus' ? 10 : 0, 4 + weightPerCopy * rate * quantity).toFixed(2);
+          const expected = '$' + Math.max(userType === 'campus' ? /* site-facts:minimum */10/* /site-facts:minimum */ : 0, /* site-facts:base */4/* /site-facts:base */ + weightPerCopy * rate * quantity).toFixed(2);
           assert.equal(await page.locator('#quote-total-price').textContent(), expected, `${quantity} copies, ${userType}/${orderType}, ${infill}% infill`);
         }
       }

@@ -1,0 +1,61 @@
+{
+  "hours": {
+    "term": "Fall 2026",
+    "effectiveDate": "2026-08-31",
+    "timezone": "Central",
+    "weeklySchedule": [
+      {"days": ["Monday", "Friday"], "opens": "13:00", "closes": "19:00"},
+      {"days": ["Tuesday", "Thursday"], "opens": "14:00", "closes": "19:00"},
+      {"days": ["Wednesday"], "opens": "14:00", "closes": "19:00"}
+    ],
+    "datedNotes": [
+      {"day": "Wednesday", "updated": "2026-11-29"}
+    ],
+    "regularClosures": "We are closed on all university holidays, Spring Break, Thanksgiving week, and during transitions between semesters (May and August).",
+    "closures": [
+      {
+        "status": "closed between semesters",
+        "lastOpenDay": "2026-12-09",
+        "closedFrom": "2026-12-10",
+        "closedThrough": "2027-01-24",
+        "reopenWeekOf": "2027-01-25",
+        "reopenDescription": "second week of spring classes",
+        "nextTerm": "Spring",
+        "schedulePostedIn": "January"
+      }
+    ]
+  },
+  "prices": {
+    "updatedMonth": "2026-11",
+    "asOf": "2026-10-30",
+    "lastConfirmed": "2026-10-30",
+    "baseFee": 4,
+    "campusMinimum": 10,
+    "onlineSurchargePercent": 20,
+    "specialFilamentSurchargePercent": 50,
+    "perGramCents": {
+      "student": {"walkin": 10, "online": 12},
+      "faculty": {"walkin": 25, "online": 30},
+      "general": {"walkin": 35, "online": 42}
+    },
+    "designPerHour": {"student": 20, "faculty": 30, "general": 50},
+    "designMinimumMinutes": 30,
+    "designIncrementMinutes": 30,
+    "tutoring": {"price": 25, "minutes": 30},
+    "shippingSmallUS": 10,
+    "depositThreshold": 20,
+    "depositPercent": 20,
+    "merchandise": {
+      "illinois150Keychain": 2,
+      "withIKeychain": 2.5,
+      "hollowGiesBlock": 3,
+      "fillerBlock": 2,
+      "filledGiesBlock": 4,
+      "singleColorBlock": 15,
+      "dualColorBlock": 20
+    },
+    "freePrintWednesday": {"freeHours": 1, "socialDiscountPercent": 10},
+    "workshops": {"perPerson": 20, "minutes": 90, "privateMinimum": 150},
+    "birthdayParty": {"perPerson": 20, "minimum": 250, "deposit": 50}
+  }
+}

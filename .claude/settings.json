@@ -1,9 +1,7 @@
 {
   "permissions": {
     "ask": [
-      "Bash(do:*)",
       "Bash(curl:*)",
-      "Bash(xargs:*)",
       "Bash(codex:*)",
       "Bash(python:*)",
       "Bash(/opt/homebrew/bin/python3:*)",

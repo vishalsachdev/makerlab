@@ -9,23 +9,28 @@
  *   - Real-time cost estimation based on MakerLab pricing
  *
  * Pricing data (source: pricingservices.html / online-ordering.html):
+// site-facts:summary
  *   Walk-in: Student 10¢/g, Faculty 25¢/g, General 35¢/g
  *   Online:  Student 12¢/g, Faculty 30¢/g, General 42¢/g  (+20% surcharge)
  *   Each order: $4 base fee + material cost for all copies
+// /site-facts:summary
  */
 
 (function () {
   'use strict';
 
   // ── Pricing table (cents per gram) ────────────────────────────────────
+// site-facts:prices
   // Standard PLA rates. Dual-color or specialty filaments (PVA soluble
   // supports, PETG, etc.) carry a 50% surcharge on these base prices.
   // That surcharge is NOT calculated here — noted in the disclaimer instead.
-  var PRICING = {
+  var RATES = {
     walkin: { student: 0.10, faculty: 0.25, campus: 0.25, general: 0.35 },
     online: { student: 0.12, faculty: 0.30, campus: 0.30, general: 0.42 }
   };
   var BASE_FEE = 4.00; // $4 base fee applies once per order
+  var CAMPUS_MINIMUM = 10.00;
+// /site-facts:prices
   var PLA_DENSITY = 1.24; // g/cm³
 
   // ── Analytics helper ────────────────────────────────────────────────
@@ -497,11 +502,13 @@
     var quantity    = Math.max(1, parseInt(qtyInput.value, 10) || 1);
 
     var weight      = estimateWeight(modelVolumeMm3, infill);
-    var rate        = PRICING[orderType][userType];
+    var rate        = RATES[orderType][userType];
     var baseFee     = BASE_FEE;
     var materialCost = weight * rate * quantity;
+// site-facts:campus-note
     // Campus-account payments use faculty/staff rates and a $10 order minimum.
-    var totalCost   = Math.max(userType === 'campus' ? 10 : 0, baseFee + materialCost);
+// /site-facts:campus-note
+    var totalCost   = Math.max(userType === 'campus' ? CAMPUS_MINIMUM : 0, baseFee + materialCost);
 
     // Update display
     weightEl.textContent = weight.toFixed(1) + ' g';

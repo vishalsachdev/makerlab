@@ -74,5 +74,5 @@ Coverage: touch dropdowns at 360/390/430px; desktop hover/click/keyboard;
 Escape, outside dismissal, hidden submenu tab order, breakpoint focus; nested
 relative links and JavaScript-disabled navigation; 320–1366px page/table reflow;
 quote totals across all published rates, 1/2/10/99 copies, 20%/100% infill,
-and the $10 campus-account minimum. This is Chromium emulation, not a physical
+and <!-- site-facts:campus-minimum -->the $10 campus-account minimum<!-- /site-facts:campus-minimum -->. This is Chromium emulation, not a physical
 Safari/Android or live Podio form acceptance test.

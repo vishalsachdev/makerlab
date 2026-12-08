@@ -10,6 +10,7 @@ Usage:
 import json
 import os
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -339,6 +340,10 @@ def main():
     print("=" * 50)
     print("MakerLab Agent Data Validator")
     print("=" * 50)
+
+    result = subprocess.run([sys.executable, str(ROOT / "scripts/sync_site_facts.py"), "--check"])
+    if result.returncode:
+        error("Hours or prices are out of sync. Run python3 scripts/sync_site_facts.py.")
 
     validate_json_parseable()
     validate_blog_count()

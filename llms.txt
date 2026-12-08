@@ -58,7 +58,7 @@ Q: Can I host a birthday party?
 A: Yes! 3D printing-themed parties available. See /birthday-parties.html
 
 Q: How do I order a 3D print?
-A: Online orders are closed for the semester (lab closed Dec 10, 2026 to the week of Jan 25, 2027). See /lab-hours.html. During the semester, use /online-ordering.html
+A: Online orders are closed for the semester (lab closed Dec 10, 2026 to the week of Jan 25, 2027). See /lab-hours.html. Orders not picked up by Wed Dec 9 need a special pickup arrangement: contact us via /contact.html. During the semester, use /online-ordering.html
 
 Q: What does 3D printing cost?
 A: One base fee of $4 per order plus material costs per gram: Students 10¢ walk-in / 12¢ online, Faculty/Staff 25¢/30¢, Others 35¢/42¢. See /pricingservices.html

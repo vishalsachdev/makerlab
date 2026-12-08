@@ -37,7 +37,8 @@
         "date": "2026-12-10",
         "through": "2027-01-24",
         "status": "closed between semesters",
-        "hours": "Closed; reopens the week of January 25, 2027"
+        "hours": "Closed; reopens the week of January 25, 2027",
+        "pickup": "Orders not picked up by Wednesday, December 9 need a special pickup arrangement: contact the lab via https://makerlab.illinois.edu/contact.html"
       }
     ]
   },

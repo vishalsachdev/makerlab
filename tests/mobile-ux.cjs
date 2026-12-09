@@ -110,10 +110,9 @@ for (const width of [320, 360, 390, 430, 768, 1024, 1366]) {
       }
     }
     await page.goto(`${base}/online-ordering.html`);
-    await page.getByRole('link', { name: 'Start your order', exact: true }).click();
-    assert.equal(new URL(page.url()).hash, '#order-form');
-    assert.equal(await page.locator('#order-form').isVisible(), true);
-    assert.equal(await page.getByRole('link', { name: 'Open order form separately' }).isVisible(), true);
+    // Order form closed for the semester (Dec 2026): the page points to lab hours instead.
+    assert.equal(await page.getByRole('link', { name: 'See lab hours', exact: true }).getAttribute('href'), 'lab-hours.html');
+    assert.equal(await page.locator('script[src*="podio.com/webforms"]').count(), 0);
     await page.goto(`${base}/contact.html`);
     assert.equal(await page.getByRole('link', { name: 'uimakerlab@illinois.edu', exact: true }).isVisible(), true);
   });

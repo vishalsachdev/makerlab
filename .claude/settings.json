@@ -17,7 +17,7 @@
       "Bash(gh workflow run:*)"
     ],
     "deny": [
-      "Bash(*python* *generate_site.py*)",
+      "Bash(*python*generate_site*)",
       "Read(**/.env)",
       "Read(data/**)"
     ]

@@ -3,10 +3,7 @@
     "ask": [
       "Bash(curl:*)",
       "Bash(codex:*)",
-      "Bash(python:*)",
-      "Bash(/opt/homebrew/bin/python3:*)",
       "Bash(claude mcp:*)",
-      "Bash(xargs:*)",
       "Bash(git push:*)",
       "Bash(gh issue create:*)",
       "Bash(gh issue comment:*)",

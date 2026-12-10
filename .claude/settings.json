@@ -3,11 +3,12 @@
     "ask": [
       "Bash(curl:*)",
       "Bash(codex:*)",
-      "Bash(python:*)",
-      "Bash(/opt/homebrew/bin/python3:*)",
+      "Bash(*auto_reply_emails*)",
+      "Bash(*smtp_sender*)",
+      "Bash(*create_chambanamoms_task*)",
+      "Bash(*run_chambanamoms_task*)",
       "Bash(claude mcp:*)",
       "Bash(xargs:*)",
-      "Bash(git push:*)",
       "Bash(gh issue create:*)",
       "Bash(gh issue comment:*)",
       "Bash(gh issue edit:*)",
@@ -15,8 +16,23 @@
       "Bash(gh workflow run:*)"
     ],
     "deny": [
+      "Bash(*python*generate_site*)",
       "Read(**/.env)",
       "Read(data/**)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PROJECT_DIR:-.}/scripts/git_push_gate.py\" || printf '%s' '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"ask\",\"permissionDecisionReason\":\"git push gate: the hook did not run\"}}'",
+            "timeout": 10
+          }
+        ]
+      }
     ]
   }
 }

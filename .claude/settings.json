@@ -1,14 +1,10 @@
 {
   "permissions": {
     "ask": [
-      "Bash(curl:*)",
-      "Bash(codex:*)",
       "Bash(*auto_reply_emails*)",
       "Bash(*smtp_sender*)",
       "Bash(*create_chambanamoms_task*)",
-      "Bash(*run_chambanamoms_task*)",
-      "Bash(claude mcp:*)",
-      "Bash(xargs:*)"
+      "Bash(*run_chambanamoms_task*)"
     ],
     "deny": [
       "Bash(*python*generate_site*)",

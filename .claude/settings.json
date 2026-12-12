@@ -8,12 +8,7 @@
       "Bash(*create_chambanamoms_task*)",
       "Bash(*run_chambanamoms_task*)",
       "Bash(claude mcp:*)",
-      "Bash(xargs:*)",
-      "Bash(gh issue create:*)",
-      "Bash(gh issue comment:*)",
-      "Bash(gh issue edit:*)",
-      "Bash(gh secret set:*)",
-      "Bash(gh workflow run:*)"
+      "Bash(xargs:*)"
     ],
     "deny": [
       "Bash(*python*generate_site*)",
